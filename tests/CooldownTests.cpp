@@ -3,6 +3,7 @@
 #include "cooldown/view/CooldownView.h"
 
 #include "mealkit/core/Hash.h"
+#include "mealkit/core/SystemRegistry.h"
 
 #include <cstdio>
 
@@ -45,6 +46,26 @@ int main() {
     mealkit::Hasher hc;
     mealkit::reflect::hashStruct(mealkit::reflect::typeOf<cooldown::Cooldown>(), &b, hc);
     CHECK(ha.value != hc.value);
+
+    // Registered system: use, then "ready" on the tick the wait ends
+    {
+        namespace sys = mealkit::systems;
+        const sys::Info* info = sys::find("cooldown");
+        CHECK(info && info->state && info->tuning && info->events.size() == 2);
+        cooldown::Tuning tuning;
+        tuning.length.value = 30;
+        std::vector<sys::Event> events;
+        sys::Context ctx;
+        ctx.tick = 10;
+        ctx.tuning = &tuning;
+        ctx.events = &events;
+        cooldown::Cooldown one;
+        CHECK(info->act(ctx, &one, 0, 0, 0.0f) && !info->act(ctx, &one, 0, 0, 0.0f));
+        const mealkit::u8 live[1] = {1};
+        events.clear();
+        for (ctx.tick = 11; ctx.tick <= 50; ++ctx.tick) info->step(ctx, &one, live, 1);
+        CHECK(events.size() == 1 && events[0].event == 1);
+    }
 
     std::printf(g_failed ? "cooldown tests: %d failed\n" : "cooldown tests: all passed\n", g_failed);
     return g_failed ? 1 : 0;

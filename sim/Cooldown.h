@@ -14,6 +14,11 @@ MEALKIT_STRUCT(Cooldown) {
     MEALKIT_FIELD(u32, length, 0, "Length of the last start (ticks)"); // for the view's fill ratio
 };
 
+// Designer numbers for the registered system (sim/CooldownSystem.cpp)
+MEALKIT_STRUCT(Tuning) {
+    MEALKIT_FIELD(mealkit::Ticks, length, mealkit::Ticks::seconds(1.0f), "Wait after use (s)");
+};
+
 inline bool ready(const Cooldown& c, u32 tick) { return c.timer.ready(tick); }
 inline u32 remaining(const Cooldown& c, u32 tick) { return c.timer.remaining(tick); }
 

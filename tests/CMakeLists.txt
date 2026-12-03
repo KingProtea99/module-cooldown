@@ -14,6 +14,6 @@ foreach(h IN LISTS module_headers)
     file(CONFIGURE OUTPUT "${CMAKE_BINARY_DIR}/inc/cooldown/${rel}" CONTENT "#include \"${h}\"\n" @ONLY)
 endforeach()
 
-add_executable(cooldown_tests CooldownTests.cpp)
+add_executable(cooldown_tests CooldownTests.cpp "${module_dir}/sim/CooldownSystem.cpp")
 target_link_libraries(cooldown_tests PRIVATE mealkit_core)
 target_include_directories(cooldown_tests PRIVATE "${CMAKE_BINARY_DIR}/inc")
