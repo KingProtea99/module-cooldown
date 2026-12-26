@@ -1,12 +1,14 @@
 # MealKit source module (docs/MODULES.md in the engine). Read by the engine build and tools\module.ps1.
 @format module 1
 name cooldown
-version 0.3.0
+version 0.3.1
 engine 0.9
 title Cooldowns
 summary Cooldowns for skills and actions, with a fill bar
 category combat
 features Counts in ticks | Fill bar for the HUD | Length set in the tuning
+summary.ko 스킬과 행동의 재사용 대기시간, 채움 막대 포함
+features.ko 틱 단위로 계산 | HUD용 채움 막대 | 튜닝에서 길이 조절
 tags gameplay timer ui
 icon timer
 requires

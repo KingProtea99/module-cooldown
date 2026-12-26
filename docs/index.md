@@ -2,7 +2,7 @@
 
 Tick-based cooldowns for skills and actions: "push can be used again 0.5 s after the last push". Includes a fill bar `.ui` component for the HUD.
 
-- Version 0.3.0, engine 0.9, no required modules
+- Version 0.3.1, engine 0.9, no required modules
 - State: `cooldown::Cooldown` (two `u32` fields)
 - Simulation: `sim/Cooldown.h`, screen: `view/CooldownView.h`, UI: `modules/cooldown/ui/cooldown_bar.ui`
 
@@ -97,6 +97,7 @@ Both fields are declared with `MEALKIT_FIELD`. When the cooldown is a field of y
 
 ## Version history
 
+- 0.3.1: short summary, features, Korean text, cover and demo clip for the registry site
 - 0.3.0: demo in the editor (`editor/`)
 - 0.2.0: registered system `cooldown` and `cooldown::Tuning` (needs an engine with `mealkit/core/SystemRegistry.h`)
 - 0.1.0: first version (`Cooldown`, `tryUse`, `start`, `ready`, `remaining`, `reset`, `readiness`, `secondsLeft`, `cooldown_bar.ui`)

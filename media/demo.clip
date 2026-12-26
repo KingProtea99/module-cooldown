@@ -1,0 +1,20 @@
+crop 70 220
+move 300 230 0
+wait 8.2
+record
+wait .3
+move 64 112 .4
+click
+move 64 142 .3
+click
+move 64 172 .3
+click
+wait .5
+click
+wait .5
+move 64 112 .4
+click
+wait 1.2
+move 852 172 .7
+click
+wait .8
